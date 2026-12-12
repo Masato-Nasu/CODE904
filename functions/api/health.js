@@ -14,6 +14,6 @@ export function onRequestGet(context) {
     authRequired: false,
     byok: true,
     openaiConfigured: false,
-    model: context.env.OPENAI_MODEL || "gpt-4.1-mini",
+    model: (/^(?:gpt-4\.1-mini(?:-2025-04-14)?|gpt-6-luna)?$/i.test(String(context.env.OPENAI_MODEL || "").trim()) ? "gpt-6-luna" : String(context.env.OPENAI_MODEL).trim()),
   });
 }
