@@ -713,7 +713,7 @@ async function checkBackend() {
     if (!res.ok) throw new Error("Backend unavailable");
     const data = await res.json();
     state.backend = "byok";
-    setBackendNote(`Backend: BYOK / OpenAI ${data.model || "gpt-4.1-mini"} / 各自のAPIキーで利用`);
+    setBackendNote(`Backend: BYOK / OpenAI ${data.model || "gpt-6-luna"} / 各自のAPIキーで利用`);
   } catch (error) {
     console.warn(error);
     state.backend = "unknown";
